@@ -113,7 +113,6 @@ require('mini.clue').setup({
     require('mini.clue').gen_clues.windows(),
     require('mini.clue').gen_clues.z(),
     
-    -- Добавляем подсказки для наших префиксов
     { mode = 'n', keys = '<Leader>f', desc = 'Find/Search' },
     { mode = 'n', keys = '<Leader>g', desc = 'Git' },
   },
@@ -193,43 +192,6 @@ require("tree-sitter-manager").setup()
 -------------------
 --- colorscheme ---
 -------------------
-
--- require('mini.base16').setup({
---   palette = {
---     base00 = '#221f22', -- Основной фон (black)
---     base01 = '#19181a', -- Глубокий фон: статусная строка, окна, номера строк (dark)
---     base02 = '#403e41', -- Выделение текста и подсветка текущей строки (dimmed5)
---     base03 = '#727072', -- Комментарии (dimmed3)
---     base04 = '#939293', -- Второстепенный текст, иконки (dimmed2)
---     base05 = '#fcfcfa', -- Основной текст (white)
---     base06 = '#c1c0c0', -- Мягкий светлый текст (dimmed1)
---     base07 = '#fcfcfa', -- Самый светлый тон (white)
---     base08 = '#ff6188', -- Ошибки, переменные/теги, accent1 (red)
---     base09 = '#fc9867', -- Числа, константы, accent2 (blue в вашей таблице)
---     base0A = '#ffd866', -- Классы, типы, структуры, accent3 (yellow)
---     base0B = '#a9dc76', -- Строки, accent4 (green)
---     base0C = '#78dce8', -- Препроцессор, escape-символы, accent5 (cyan)
---     base0D = '#a9dc76', -- Функции, методы (green)
---     base0E = '#ab9df2', -- Ключевые слова, accent6 (magenta)
---     base0F = '#727072',
---   },
---   use_cterm = true,
--- })
-
-
-vim.pack.add({ 'https://github.com/vague-theme/vague.nvim' })
-
-vim.pack.add({ 'https://github.com/AndresYague/dracula.nvim' })
-require("dracula").setup({})
-
-vim.pack.add({ 'https://github.com/Shatur/neovim-ayu' })
-require("ayu").setup({})
-
-vim.pack.add({
-  "https://github.com/morhetz/gruvbox"
-})
-
-vim.pack.add({ 'https://github.com/rebelot/kanagawa.nvim' })
 
 vim.pack.add({
   { src = 'https://github.com/srcery-colors/srcery-vim' },
