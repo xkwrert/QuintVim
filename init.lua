@@ -57,13 +57,49 @@ require('mini.basics').setup({
     extra_ui = true,  
     win_borders = 'single', 
   },
-    require('mini.clue').gen_clues.registers(),
-    require('mini.clue').gen_clues.windows(),
-    require('mini.clue').gen_clues.z(),
-    
-    { mode = 'n', keys = '<Leader>f', desc = 'Find/Search' },
-    { mode = 'n', keys = '<Leader>g', desc = 'Git' },
+  require('mini.clue').gen_clues.registers(),
+  require('mini.clue').gen_clues.windows(),
+  require('mini.clue').gen_clues.z(),
+    mappings = {
+    basic = true, 
+    windows = true, 
   },
+  autocommands = {
+    basic = true,  
+    relnum_in_visual_mode = false, 
+  },
+})
+
+require('mini.ai').setup({
+  n_lines = 500, 
+})
+
+require('mini.surround').setup()
+require('mini.comment').setup()
+require('mini.pairs').setup()
+require('mini.align').setup()
+require('mini.move').setup()
+
+require('mini.bracketed').setup()
+
+--- ui
+require('mini.statusline').setup()
+require('mini.tabline').setup()
+
+require('mini.clue').setup({
+  triggers = {
+    { mode = 'n', keys = '<Leader>' },
+    { mode = 'x', keys = '<Leader>' },
+  },
+  clues = {
+    require('mini.clue').gen_clues.builtin_completion(),
+    require('mini.clue').gen_clues.g(),
+    require('mini.clue').gen_clues.marks(),
+  },
+
+  { mode = 'n', keys = '<Leader>f', desc = 'Find/Search' },
+  { mode = 'n', keys = '<Leader>g', desc = 'Git' },
+  { mode = 'n', keys = '<Leader>w', desc = 'Window' },
 })
 
 require('mini.diff').setup({
@@ -93,7 +129,6 @@ require('mini.hipatterns').setup({
     hex_color = require('mini.hipatterns').gen_highlighter.hex_color(),
   },
 })
-
 
 require('mini.completion').setup({
   delay = {
@@ -165,7 +200,7 @@ local map = vim.keymap.set
 
 -- Search (Picker)
 map("n", "<leader><space>", function() Snacks.picker.smart() end, { desc = "Smart Find Files" })
-map("n", "<leader>fb", function() Snacks.picker.buffers() end, { desc = "Buffers" })
+map("n", "<leader>bf", function() Snacks.picker.buffers() end, { desc = "Buffers" })
 map("n", "<leader>fg", function() Snacks.picker.grep() end, { desc = "Grep" })
 map("n", "<leader>:", function() Snacks.picker.command_history() end, { desc = "Command History" })
 map("n", "<leader>ff", function() Snacks.picker.files() end, { desc = "Find Files" })
