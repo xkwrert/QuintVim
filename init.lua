@@ -57,62 +57,6 @@ require('mini.basics').setup({
     extra_ui = true,  
     win_borders = 'single', 
   },
-  mappings = {
-    basic = true, 
-    windows = true, 
-  },
-  autocommands = {
-    basic = true,  
-    relnum_in_visual_mode = false, 
-  },
-})
-
-require('mini.ai').setup({
-  n_lines = 500, 
-})
-
-require('mini.surround').setup()
-require('mini.comment').setup()
-require('mini.pairs').setup()
-require('mini.align').setup()
-require('mini.move').setup()
-
--- Conflicts with snacks.explorer (priority given to snacks.nvim)
--- require('mini.files').setup({
---   windows = {
---     preview = true, 
---     width_focus = 20,
---     width_preview = 50,
---   },
--- })
--- vim.keymap.set('n', '<Leader>e', '<cmd>lua MiniFiles.open()<CR>', { desc = 'Toggle MiniFiles' })
-
--- Conflicts with snacks.picker (priority given to snacks.nvim)
--- require('mini.pick').setup()
--- -- file search
--- vim.keymap.set('n', '<Leader>ff', '<cmd>lua MiniPick.builtin.files()<CR>', { desc = 'file search' })
--- -- text search
--- vim.keymap.set('n', '<Leader>fg', '<cmd>lua MiniPick.builtin.grep_live()<CR>', { desc = 'text search (grep)' })
--- -- buffer search
--- vim.keymap.set('n', '<leader>fb', '<cmd>lua MiniPick.builtin.buffers()<CR>', { desc = 'buffer search' })
-
-
-
-require('mini.bracketed').setup()
-
---- ui
-require('mini.statusline').setup()
-require('mini.tabline').setup()
-
-require('mini.clue').setup({
-  triggers = {
-    { mode = 'n', keys = '<Leader>' },
-    { mode = 'x', keys = '<Leader>' },
-  },
-  clues = {
-    require('mini.clue').gen_clues.builtin_completion(),
-    require('mini.clue').gen_clues.g(),
-    require('mini.clue').gen_clues.marks(),
     require('mini.clue').gen_clues.registers(),
     require('mini.clue').gen_clues.windows(),
     require('mini.clue').gen_clues.z(),
@@ -150,14 +94,6 @@ require('mini.hipatterns').setup({
   },
 })
 
--- Conflicts with Snacks.bufdelete() (priority given to snacks.nvim)
--- require('mini.bufremove').setup()
--- vim.keymap.set('n', '<leader>bd', function()
---   MiniBufremove.delete()
--- end, { desc = 'buffer delete' })
-
--- Conflicts with snacks.notifier (priority given to snacks.nvim)
--- require('mini.notify').setup()
 
 require('mini.completion').setup({
   delay = {
@@ -216,7 +152,7 @@ require("snacks").setup({
       { section = "projects", limit = 5, padding = 1 },
     },
   },
-  explorer = { ebabled = true },
+  explorer = { enabled = true },
   input = { enabled = true },        -- Enhanced UI for vim.ui.input
   notifier = { enabled = true },     -- Pretty notifications
   picker = { enabled = true },       -- Fast fuzzy finder for files, text, etc. (replaces Telescope)
