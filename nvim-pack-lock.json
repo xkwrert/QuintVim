@@ -32,6 +32,10 @@
       "rev": "29212d826054bb2948fa9d3a99eca9bf6a050eb2",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
+    "snacks.nvim": {
+      "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
+      "src": "https://github.com/folke/snacks.nvim.git"
+    },
     "srcery-vim": {
       "rev": "49764b4ec709ce170687f04f1103641a55fcf4e0",
       "src": "https://github.com/srcery-colors/srcery-vim"
