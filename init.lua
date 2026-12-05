@@ -35,6 +35,7 @@ vim.pack.add({
   'https://github.com/folke/snacks.nvim',
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/romus204/tree-sitter-manager.nvim',
+  'https://github.com/MeanderingProgrammer/render-markdown.nvim.git',
   'https://github.com/srcery-colors/srcery-vim',
 })
 
@@ -52,7 +53,7 @@ map({ 'n', 'i', 'v' }, '<C-s>', '<cmd>write<CR>', { desc = 'Save file' })
 map('n', '<Leader>q', '<cmd>quit<CR>', { desc = 'Quit' })
 map('n', '<Leader>x', '<cmd>x<CR>', { desc = 'Save and quit' })
 
--- Window split & close 
+-- Window split & close
 map('n', '<Leader>wh', '<cmd>split<CR><C-w>w', { desc = 'Split horizontal' })
 map('n', '<Leader>wv', '<cmd>vsplit<CR><C-w>w', { desc = 'Split vertical' })
 map('n', '<Leader>wc', '<cmd>close<CR>', { silent = true, desc = 'Close current window' })
@@ -112,17 +113,6 @@ miniclue.setup({
     { mode = 'n', keys = "'" },
   },
   clues = {
-<<<<<<< HEAD
-    require('mini.clue').gen_clues.builtin_completion(),
-    require('mini.clue').gen_clues.g(),
-    require('mini.clue').gen_clues.marks(),
-    require('mini.clue').gen_clues.registers(),
-    require('mini.clue').gen_clues.windows(),
-    require('mini.clue').gen_clues.z(),
-    
-    { mode = 'n', keys = '<Leader>f', desc = 'Find/Search' },
-    { mode = 'n', keys = '<Leader>g', desc = 'Git' },
-=======
     miniclue.gen_clues.builtin_completion(),
     miniclue.gen_clues.g(),
     miniclue.gen_clues.marks(),
@@ -134,7 +124,6 @@ miniclue.setup({
     { mode = 'n', keys = '<Leader>f', desc = '+Find / Search' },
     { mode = 'n', keys = '<Leader>g', desc = '+Git' },
     { mode = 'n', keys = '<Leader>w', desc = '+Window' },
->>>>>>> exp/snacks
   },
 })
 
@@ -289,13 +278,4 @@ require('tree-sitter-manager').setup()
 -------------------
 --- colorscheme ---
 -------------------
-<<<<<<< HEAD
-
-vim.pack.add({
-  { src = 'https://github.com/srcery-colors/srcery-vim' },
-})
-
--- choose colorscheme
-=======
->>>>>>> exp/snacks
 vim.cmd.colorscheme('srcery')
