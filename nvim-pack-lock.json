@@ -44,6 +44,10 @@
       "rev": "49764b4ec709ce170687f04f1103641a55fcf4e0",
       "src": "https://github.com/srcery-colors/srcery-vim"
     },
+    "tokyonight.nvim": {
+      "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
+      "src": "https://github.com/folke/tokyonight.nvim.git"
+    },
     "tree-sitter-manager.nvim": {
       "rev": "05c2328f1ffd84f1944f9ff9aeb0d5032c6e5c1e",
       "src": "https://github.com/romus204/tree-sitter-manager.nvim"
