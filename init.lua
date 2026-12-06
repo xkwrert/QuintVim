@@ -37,6 +37,7 @@ vim.pack.add({
   'https://github.com/romus204/tree-sitter-manager.nvim',
   'https://github.com/MeanderingProgrammer/render-markdown.nvim.git',
   -- themes
+  'https://github.com/sainnhe/gruvbox-material.git',
   'https://github.com/srcery-colors/srcery-vim',
   'https://github.com/folke/tokyonight.nvim.git'
 })
@@ -52,8 +53,8 @@ map('x', ';', ':', { desc = 'Enter command mode (visual)' })
 
 -- File & quit
 map({ 'n', 'i', 'v' }, '<C-s>', '<cmd>write<CR>', { desc = 'Save file' })
-map('n', 'C-q', '<cmd>quit<CR>', { desc = 'Quit' })
-map('n', '<C-x', '<cmd>x<CR>', { desc = 'Save and quit' })
+map('n', '<C-q>', '<cmd>quit<CR>', { desc = 'Quit' })
+map('n', '<C-x>', '<cmd>x<CR>', { desc = 'Save and quit' })
 
 -- Window split & close
 map('n', '<Leader>wh', '<cmd>split<CR><C-w>w', { desc = 'Split horizontal' })
@@ -334,7 +335,7 @@ require("render-markdown").setup({
   },
   pipe_table = {
     enabled = true,
-    preset = "round",
+    preset = "heavy",
     style = "full",
     cell = "padded",
   },
@@ -345,14 +346,14 @@ require("render-markdown").setup({
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "markdown", "markdown.mdx" },
   callback = function(event)
+    vim.b[event.buf].miniindentscope_disable = true
     vim.opt_local.wrap = true
-    vim.opt_local.linebreak = true -- перенос длинных строк по словам, а не посреди слова
-
+    vim.opt_local.linebreak = true 
     local map = function(lhs, rhs, desc)
       vim.keymap.set("n", lhs, rhs, { buffer = event.buf, desc = desc })
     end
 
-    -- render managment
+    -- markdown managment
     map("<leader>mr", "<cmd>RenderMarkdown toggle<cr>", "Toggle Render Markdown")
     map("<leader>mp", "<cmd>RenderMarkdown preview<cr>", "Markdown Split Preview")
     map("<leader>me", "<cmd>RenderMarkdown expand<cr>", "Expand Anti-Conceal")
@@ -369,9 +370,9 @@ vim.api.nvim_create_autocmd("FileType", {
       vim.api.nvim_set_current_line(line)
     end, "Toggle Markdown Checkbox")
 
-    -- quick create file
+    -- create new .md file
     map("<leader>mn", function()
-      vim.ui.input({ prompt = "Имя заметки (без .md): " }, function(name)
+      vim.ui.input({ prompt = "Note name: " }, function(name)
         if not name or name == "" then return end
         local dir = vim.fn.expand("%:p:h")
         local path = dir .. "/" .. name:gsub("%s+", "-"):lower() .. ".md"
@@ -388,4 +389,40 @@ vim.api.nvim_create_autocmd("FileType", {
 -------------------
 --- colorscheme ---
 -------------------
-vim.cmd.colorscheme('srcery')
+vim.cmd.colorscheme('gruvbox-material')
+
+-- adapting gruvbox-material for render-markdown
+local function set_render_markdown_gruvbox_material()
+  local hl = vim.api.nvim_set_hl
+
+  -- code block and code inline
+  hl(0, "RenderMarkdownCode", { bg = "#32302f" })
+  hl(0, "RenderMarkdownCodeInline", { fg = "#d8a657", bg = "#32302f" }) 
+
+  -- heading background
+  hl(0, "RenderMarkdownH1Bg", { bg = "#3b2827", bold = true })
+  hl(0, "RenderMarkdownH2Bg", { bg = "#3a2d24", bold = true })
+  hl(0, "RenderMarkdownH3Bg", { bg = "#373125", bold = true })
+  hl(0, "RenderMarkdownH4Bg", { bg = "#2e3326" })
+  hl(0, "RenderMarkdownH5Bg", { bg = "#29322c" })
+  hl(0, "RenderMarkdownH6Bg", { bg = "#342a30" })
+
+  -- text and heading icons
+  hl(0, "RenderMarkdownH1", { fg = "#ea6962", bold = true }) 
+  hl(0, "RenderMarkdownH2", { fg = "#e78a4e", bold = true })
+  hl(0, "RenderMarkdownH3", { fg = "#d8a657", bold = true })
+  hl(0, "RenderMarkdownH4", { fg = "#a9b665", bold = true })
+  hl(0, "RenderMarkdownH5", { fg = "#89b482", bold = true })
+  hl(0, "RenderMarkdownH6", { fg = "#d3869b", bold = true })
+
+  -- lists, checkboxs, tables and custom TODO
+  hl(0, "RenderMarkdownBullet", { fg = "#e78a4e" })
+  hl(0, "RenderMarkdownChecked", { fg = "#a9b665" })
+  hl(0, "RenderMarkdownUnchecked", { fg = "#928374" })
+  hl(0, "RenderMarkdownTodo", { fg = "#d8a657", bold = true })
+  hl(0, "RenderMarkdownTableHead", { fg = "#d8a657", bold = true })
+  hl(0, "RenderMarkdownTableRow", { fg = "#ddc7a1" })
+  hl(0, "RenderMarkdownQuote", { fg = "#a89984", italic = true })
+end
+
+set_render_markdown_gruvbox_material()
