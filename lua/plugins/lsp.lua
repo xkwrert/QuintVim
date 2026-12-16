@@ -35,5 +35,4 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
--- Нативный запуск LSP (Neovim 0.11+)
 vim.lsp.enable('clangd')

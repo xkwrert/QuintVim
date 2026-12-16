@@ -1,7 +1,7 @@
 local map = vim.keymap.set
 
 map('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = 'Clear search highlight' })
-map({'n', 'v'}, '<;>', ':', { desc = 'Enter command mode' }) 
+map({'n', 'v'}, ';', ':', { desc = 'Enter command mode' }) 
 
 map({'n', 'i', 'v'}, '<C-s>', '<cmd>write<CR>', { desc = 'Save file' })
 map('n', '<C-q>', '<cmd>quit<CR>', { desc = 'Quit' })

@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "checkmate.nvim": {
+      "rev": "e57c8b502ab3e77e478e16460fcc2d2a16082f73",
+      "src": "https://github.com/bngarren/checkmate.nvim"
+    },
     "dracula.nvim": {
       "rev": "ae752c13e95fb7c5f58da4b5123cb804ea7568ee",
       "src": "https://github.com/Mofiqul/dracula.nvim"
@@ -12,13 +16,29 @@
       "rev": "11d779b26a9ab2b3db8c22c6ac9fb6e8ed4fea79",
       "src": "https://github.com/sainnhe/gruvbox-material.git"
     },
+    "iwe.nvim": {
+      "rev": "faae5eb45cf41df48784e0c14a8035a83cde0283",
+      "src": "https://github.com/iwe-org/iwe.nvim.git"
+    },
     "kanagawa.nvim": {
       "rev": "bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3",
-      "src": "https://github.com/rebelot/kanagawa.nvim"
+      "src": "https://github.com/rebelot/kanagawa.nvim.git"
+    },
+    "markview.nvim": {
+      "rev": "120f9a1811e61859e3c68d7b0eae474068b41b95",
+      "src": "https://github.com/OXY2DEV/markview.nvim.git"
+    },
+    "mdnotes.nvim": {
+      "rev": "57304439a04741f1c4cbbf823aef4e6270c84d23",
+      "src": "https://github.com/ymic9963/mdnotes.nvim"
     },
     "mini.nvim": {
       "rev": "a6e23131010b800ecbab85fa6adc0ff38eae2c2d",
       "src": "https://github.com/nvim-mini/mini.nvim"
+    },
+    "mkdnflow.nvim": {
+      "rev": "272148c4bd1996380b9b540540758d57667e59c4",
+      "src": "https://github.com/jakewvincent/mkdnflow.nvim"
     },
     "neovim-ayu": {
       "rev": "e5a9f0fa2918d6b5f57c21b3ac014314ee5e41c8",

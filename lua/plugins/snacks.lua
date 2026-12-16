@@ -11,9 +11,8 @@ require('snacks').setup({
       { section = 'recent_files', limit = 8, padding = 1 }, { section = 'projects', limit = 5, padding = 1 },
     },
   },
-  explorer = { enabled = true },
-  input = { enabled = true },
-  notifier = { enabled = true },
+  explorer = { enabled = false },
+  notifier = { enabled = true, style = "compact" },
   picker = { enabled = true },
   quickfile = { enabled = true },
   statuscolumn = { enabled = true },
@@ -36,7 +35,7 @@ map('n', '<Leader>bb', function() Snacks.picker.buffers() end, { desc = 'Buffer 
 map('n', '<Leader>bd', function() Snacks.bufdelete() end, { desc = 'Delete Buffer (keep window)' })
 
 -- File Manager (Explorer)
-map('n', '<Leader>e', function() Snacks.explorer({ layout = { layout = { width = 25 } } }) end, { desc = 'File Explorer' })
+-- map('n', '<Leader>e', function() Snacks.explorer({ layout = { layout = { width = 25 } } }) end, { desc = 'File Explorer' })
 
 -- Git & Terminal
 map('n', '<Leader>gg', function() Snacks.lazygit() end, { desc = 'Open Lazygit' })

@@ -17,7 +17,19 @@ require('mini.align').setup()
 require('mini.move').setup()
 require('mini.bracketed').setup()
 require('mini.git').setup()
-require('mini.cursorword').setup({})
+require('mini.cursorword').setup()
+
+require('mini.files').setup({
+  windows = {
+    preview = true,
+    width_focus = 30,
+    width_preview = 45,
+    width_nofocus = 15,
+  },
+})
+vim.keymap.set('n', '<leader>e', function()
+  require('mini.files').open(vim.api.nvim_buf_get_name(0), true)
+end, { desc = "mini.files" })
 
 -- UI
 require('mini.statusline').setup()
@@ -65,9 +77,9 @@ require('mini.completion').setup({
   lsp_completion = { source_func = 'completefunc', auto_setup = true },
 })
 
-require('mini.indentscope').setup({
-  symbol = '│',
-  draw = { delay = 100, priority = 2, animation = require('mini.indentscope').gen_animation.none() },
-  mappings = { object_scope = 'ii', object_scope_with_border = 'ai', goto_top = 'gt', goto_bottom = 'gb' },
-  options = { n_lines = 10000, try_as_border = true },
-})
+-- require('mini.indentscope').setup({
+--   symbol = '│',
+--   draw = { delay = 100, priority = 2, animation = require('mini.indentscope').gen_animation.none() },
+--   mappings = { object_scope = 'ii', object_scope_with_border = 'ai', goto_top = 'gt', goto_bottom = 'gb' },
+--   options = { n_lines = 10000, try_as_border = true },
+-- })
