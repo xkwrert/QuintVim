@@ -1,38 +1,29 @@
--- ~/.config/nvim/lua/plugins/lsp.lua
-
-vim.pack.add({
-  'https://github.com/neovim/nvim-lspconfig',
-  'https://github.com/romus204/tree-sitter-manager.nvim',
-})
-
-require('tree-sitter-manager').setup()
-
-vim.diagnostic.config({
-  virtual_text = true,
-  severity_sort = true,
-  signs = {
-    text = {
-      [vim.diagnostic.severity.ERROR] = 'E',
-      [vim.diagnostic.severity.WARN] = 'W',
-      [vim.diagnostic.severity.INFO] = 'I',
-      [vim.diagnostic.severity.HINT] = 'H',
-    },
+-- C/C++
+vim.lsp.config('clangd', {
+  cmd = {
+    'clangd',
+    '--background-index',
+    '--clang-tidy',
+    '--completion-style=detailed',
+    '--header-insertion=iwyu',
   },
-})
-
-vim.api.nvim_create_autocmd('LspAttach', {
-  callback = function(ev)
-    local opts = { buffer = ev.buf }
-    local map = vim.keymap.set
-
-    map('n', 'gd', function() Snacks.picker.lsp_definitions() end, vim.tbl_deep_extend('force', opts, { desc = 'Goto Definition' }))
-    map('n', 'gr', function() Snacks.picker.lsp_references() end, vim.tbl_deep_extend('force', opts, { desc = 'References' }))
-    map('n', 'gI', function() Snacks.picker.lsp_implementations() end, vim.tbl_deep_extend('force', opts, { desc = 'Goto Implementation' }))
-    map('n', '<Leader>cs', function() Snacks.picker.lsp_symbols() end, vim.tbl_deep_extend('force', opts, { desc = 'Document Symbols' }))
-    map('n', '<Leader>cd', vim.diagnostic.open_float, vim.tbl_deep_extend('force', opts, { desc = 'Line Diagnostics' }))
-    map('n', '<Leader>ca', vim.lsp.buf.code_action, vim.tbl_deep_extend('force', opts, { desc = 'Code Action' }))
-    map('n', '<Leader>rn', vim.lsp.buf.rename, vim.tbl_deep_extend('force', opts, { desc = 'Rename Symbol' }))
-  end,
+  filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
+  root_markers = { 'compile_commands.json', '.clangd', '.git' },
 })
 
 vim.lsp.enable('clangd')
+
+-- bash
+vim.lsp.config('bashls', {
+  cmd = { 'bash-language-server', 'start' },
+  filetypes = { 'bash', 'sh' },
+})
+
+-- markdown
+vim.lsp.config('marksman', {
+  cmd = { 'marksman', 'server' },
+  filetypes = { 'markdown' },
+})
+
+vim.lsp.enable({ 'bashls', 'marksman' })
+

@@ -14,6 +14,7 @@ opt.tabstop = 2
 opt.shiftwidth = 2
 opt.softtabstop = 2
 opt.expandtab = true
+vim.opt.guicursor = ""
 
 opt.wrap = true
 opt.linebreak = true
